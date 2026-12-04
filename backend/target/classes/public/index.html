@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div id="mainTab" class="tab">
+        <h1>Student Archive</h1>
+        <button id="addStudentTabButton">Add Student</button>
+        <button id="studentListTabButton">Student List</button>
+    </div>
+    <div id="addStudentTab" class="tab" style="display:none">
+        <h1>Student Registration</h1>
+        <label for="name">Name:</label>
+        <input type="text" id="name">
+        <button id="addStudentButton">Add Student</button>
+        <pre id="result"></pre>
+    </div>
+    <div id="studentsTab" class="tab" style="display:none">
+        <h1>Student List</h1>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+            </tr>
+            <tr>
+                <td>Fares</td>
+                <td>4500775</td>
+            </tr>
+        </table>
+    </div>
+    <button id="backButton">Back</button>
+
+    <script>
+        //fetch("http://localhost:8080/");
+        const tabsList = document.querySelectorAll("div");
+        const addStudentTabButton = document.getElementById("addStudentTabButton");
+        const studentListTabButton = document.getElementById("studentListTabButton")
+        const backButton = document.getElementById("backButton");
+        const table = document.querySelector("table");
+        const resultMessage = document.getElementById("result");
+        const addStudentButton = document.getElementById("addStudentButton");
+        addStudentButton.addEventListener("click", () => addStudent(document.getElementById("name").value));
+        addStudentTabButton.addEventListener("click", () => changeURL("/addStudent"));
+        studentListTabButton.addEventListener("click", () => changeURL("/students"));
+        backButton.addEventListener("click", () => changeURL("/"));
+
+
+        const pages = {
+            "/": "mainTab",
+            "/addStudent": "addStudentTab",
+            "/students": "studentsTab"
+        }
+        function changeURL(dest){
+            history.replaceState({}, null, dest);
+            showTab();
+        }
+
+
+
+        function showTab() {
+            const id = pages[window.location.pathname] || "mainTab";
+            tabsList.forEach(element => {
+                if (element.id == "studentsTab") {
+                    returnList();
+
+                }
+                element.style.display = (element.id == id) ? "block" : "none";
+            });
+        }
+
+        function returnList() {
+            table.innerHTML = `
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+            </tr>
+            `;
+            fetch("http://localhost:8080/api/students")
+                .then(response => response.json())
+                .then(data => data.forEach(student => {
+                    table.innerHTML += `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.id}</td>
+                    </tr>
+                    `
+                }
+                ));
+        }
+
+        function addStudent(name) {
+
+            if(name == ""){
+                resultMessage.innerText = "Empty Name Field!";
+                return;
+            }
+            fetch("http://localhost:8080/api/addStudent", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(name)
+            });
+            resultMessage.innerText = "Student Added!";
+        }
+    </script>
+
+</body>
+
+</html>

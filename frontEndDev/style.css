@@ -1,0 +1,12 @@
+* {
+    background-color: darkslategray;
+}
+pre, h1{
+    color: antiquewhite;
+}
+pre, img{
+    margin: 0px 60px;
+}
+pre{
+    font-size: 16px;
+}

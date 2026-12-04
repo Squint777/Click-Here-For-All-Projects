@@ -1,0 +1,77 @@
+body {
+    background-color: rgb(115, 142, 142);
+
+}
+
+.gameBox {
+    border: 3px dashed rgb(172, 77, 33);
+    border-radius: 10px;
+
+
+    background-color: rgb(198, 153, 139);
+
+    margin: 40px auto;
+    padding: 20px;
+
+    width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+
+.buttons * {
+    border-color: rgb(175, 102, 56);
+    background-color: rgb(234, 178, 141);
+    color: rgb(146, 67, 18);
+    font-size: 20px;
+    border-radius: 5px;
+
+}
+
+
+.header {
+    color: rgb(167, 73, 36);
+}
+
+.text {
+    font-size: larger;
+    font-weight: bolder;
+}
+
+.buttons *:hover {
+    border-color: rgb(201, 105, 64);
+    background-color: rgb(202, 106, 65);
+    color: rgb(219, 202, 189);
+}
+
+
+
+table {
+    border: 3px dashed rgb(202, 95, 52);
+    overflow: hidden;
+    border-spacing: 0px;
+    margin: 10px;
+
+}
+
+
+td,th {
+
+    background-color: rgb(216, 140, 109);
+    padding: 4px;
+    color: rgb(236, 216, 207);
+}
+
+th {
+    border-bottom: 3px dashed rgb(202, 95, 52);
+    background-color: rgb(232, 124, 82);
+}
+
+tr:hover td,
+tr:hover th {
+    background-color: rgba(92, 185, 169, 0.176);
+}
+

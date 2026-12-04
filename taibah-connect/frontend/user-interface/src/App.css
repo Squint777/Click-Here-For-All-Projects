@@ -1,0 +1,80 @@
+:root {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 20%, #dff1ff 0%, #f3f8ff 45%, #eef4ff 100%);
+    color: #1f2a37;
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.form-card,
+.status-card {
+    width: min(420px, 100%);
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #d6e4ff;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(31, 66, 135, 0.16);
+}
+
+.form-card {
+    display: grid;
+    gap: 10px;
+}
+
+.form-title,
+.status-title {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #16315f;
+}
+
+.form-subtitle,
+.status-subtitle {
+    margin: 0 0 6px;
+    color: #4a5d7a;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-input {
+    padding: 11px;
+    border: 1px solid #b7c8e6;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3374ff;
+    box-shadow: 0 0 0 3px rgba(51, 116, 255, 0.2);
+}
+
+.form-button {
+    margin-top: 8px;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1967d2, #3a86ff);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+}
+
+.form-button:hover {
+    filter: brightness(1.05);
+}
